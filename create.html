@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Event - Eventlytix</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+<body class="bg-gray-50">
+    <custom-navbar></custom-navbar>
+    
+    <main class="container mx-auto px-4 py-8">
+        <div class="mb-6">
+            <a href="index.html" class="inline-flex items-center text-gray-700 hover:text-primary">
+                <i data-feather="arrow-left" class="w-5 h-5 mr-2"></i>
+                <span>Back to Home</span>
+            </a>
+        </div>
+        <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+            <div class="p-6 md:p-8">
+                <h1 class="text-2xl md:text-3xl font-bold mb-6">Create a New Event</h1>
+                
+                <form id="eventForm" class="space-y-6">
+                    <div>
+                        <label for="eventTitle" class="block text-sm font-medium text-gray-700 mb-1">Event Title</label>
+                        <input type="text" id="eventTitle" name="eventTitle" required 
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="eventDate" class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+                            <input type="date" id="eventDate" name="eventDate" required 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                        <div>
+                            <label for="eventTime" class="block text-sm font-medium text-gray-700 mb-1">Time</label>
+                            <input type="time" id="eventTime" name="eventTime" required 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="eventLocation" class="block text-sm font-medium text-gray-700 mb-1">Location</label>
+                        <input type="text" id="eventLocation" name="eventLocation" placeholder="Physical address or online" required 
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                    </div>
+                    
+                    <div>
+                        <label for="eventDescription" class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                        <textarea id="eventDescription" name="eventDescription" rows="4" required 
+                                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="eventHostedBy" class="block text-sm font-medium text-gray-700 mb-1">Hosted By</label>
+                        <input type="text" id="eventHostedBy" name="eventHostedBy" placeholder="Organizer or company name" 
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                    </div>
+
+                    <div>
+                        <label for="eventAgenda" class="block text-sm font-medium text-gray-700 mb-1">Agenda</label>
+                        <textarea id="eventAgenda" name="eventAgenda" rows="4" 
+                                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" placeholder="Add agenda items or a short schedule (one per line)"></textarea>
+                    </div>
+                    
+                    <div>
+                        <label for="eventImage" class="block text-sm font-medium text-gray-700 mb-1">Event Image</label>
+                        <div class="mt-1 flex items-center">
+                            <span class="inline-block h-12 w-12 rounded-full overflow-hidden bg-gray-100 mr-4">
+                                <img id="imagePreview" src="http://static.photos/event/200x200/1" alt="Event preview" class="h-full w-full object-cover">
+                            </span>
+                            <input type="file" id="eventImage" name="eventImage" accept="image/*" 
+                                   class="border border-gray-300 rounded-lg file:mr-4 file:py-2 file:px-4 file:rounded-l-lg file:border-0 file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">RSVP Options</label>
+                        <div class="mt-2 space-y-2">
+                            <div class="flex items-center">
+                                <input id="rsvpYesNo" name="rsvpType" value="simple" type="radio" checked 
+                                       class="h-4 w-4 text-primary focus:ring-primary border-gray-300">
+                                <label for="rsvpYesNo" class="ml-2 block text-sm text-gray-700">Simple Yes/No</label>
+                            </div>
+                            <div class="flex items-center">
+                                <input id="rsvpDetailed" name="rsvpType" value="detailed" type="radio" 
+                                       class="h-4 w-4 text-primary focus:ring-primary border-gray-300">
+                                <label for="rsvpDetailed" class="ml-2 block text-sm text-gray-700">Detailed (Plus Ones, Meal Choices, etc.)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="eventAttendees" class="block text-sm font-medium text-gray-700 mb-1">Attendees (expected)</label>
+                        <input type="number" id="eventAttendees" name="eventAttendees" min="0" placeholder="Enter number of attendees" 
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                    </div>
+                    
+                    <div class="flex justify-end space-x-4 pt-4">
+                        <button type="button" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">Cancel</button>
+                            <button type="submit" id="createSubmitBtn" class="submit-btn px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition" data-loading-text="Creating...">
+                            <span class="btn-text">Create Event</span>
+                            <span class="btn-spinner hidden" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+        
+        // Handle image preview
+        document.getElementById('eventImage').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('imagePreview').src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // Form submission is handled by the shared script (script.js)
+    </script>
+</body>
+</html>

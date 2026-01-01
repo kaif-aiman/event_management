@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>RSVP - Sign In / Register</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        /* small page-level layout to center the auth box */
+        body { min-height:100vh; display:flex; align-items:center; justify-content:center; background: linear-gradient(135deg,#667eea,#764ba2); }
+        .back-link-container { text-align:center; margin-top:12px; }
+        .back-btn { color: #6b46c1; text-decoration:none; display:inline-flex; align-items:center; gap:8px; font-weight:600; }
+        .back-btn i { stroke: currentColor; }
+        .back-btn:hover { opacity:0.9; }
+    </style>
+</head>
+<body>
+<div class="auth-container">
+    <h2>Welcome</h2>
+
+    <div class="tabs">
+        <button class="tab active" data-tab="login">Sign In</button>
+        <button class="tab" data-tab="register">Register</button>
+    </div>
+
+    <div class="tab-content active" id="login">
+        <form id="loginForm">
+            <div class="input-box">
+                <input type="email" id="loginEmail" placeholder="Email" required>
+            </div>
+            <div class="input-box">
+                <input type="password" id="loginPassword" placeholder="Password" required>
+            </div>
+            <div class="show-pass" id="loginToggle">👁 Show / Hide Password</div>
+            <div class="forgot"><a href="#">Forgot Password?</a></div>
+            <button type="submit" class="submit-btn" id="loginBtn"><span class="btn-text">Sign In</span><span class="btn-spinner hidden"></span></button>
+            <div class="back-link-container">
+                <a href="index.html" class="back-btn">
+                    <i data-feather="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>Back</span>
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <div class="tab-content" id="register">
+        <form id="registerForm">
+            <div class="input-box">
+                <input type="text" id="regName" placeholder="Full name" required>
+            </div>
+            <div class="input-box">
+                <input type="email" id="regEmail" placeholder="Email" required>
+            </div>
+            <div class="input-box">
+                <input type="password" id="regPassword" placeholder="Password (min 6 chars)" required>
+            </div>
+            <div class="input-box">
+                <input type="password" id="regConfirm" placeholder="Confirm password" required>
+            </div>
+            <div class="show-pass" id="regToggle">👁 Show / Hide Password</div>
+            <button type="submit" class="submit-btn" id="registerBtn"><span class="btn-text">Create Account</span><span class="btn-spinner hidden"></span></button>
+        </form>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+    if (window.feather) feather.replace();
+</script>
+</body>
+</html>

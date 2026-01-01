@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventlytix - Event Management Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#f43f5e',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <custom-navbar></custom-navbar>
+    
+    <main class="container mx-auto px-4 py-8">
+        <!-- Hero Section -->
+        <section class="hero-section bg-gradient-to-r from-primary to-secondary rounded-2xl p-8 text-white mb-12">
+            <div class="max-w-2xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Create & Manage Events Effortlessly</h1>
+                <p class="text-xl mb-8">From intimate gatherings to large conferences - we've got you covered</p>
+                <a href="create.html" class="bg-white text-primary px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition duration-300 inline-block">Create Your First Event</a>
+            </div>
+        </section>
+
+        <!-- Featured Events -->
+        <section class="mb-16">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Upcoming Events</h2>
+                <div class="space-x-4">
+                    <a href="events.html" class="text-primary hover:underline">View all</a>
+                    <a href="event.html?id=1" class="text-primary hover:underline">View Event</a>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="featuredEvents">
+                <!-- Events will be loaded via JavaScript -->
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="py-12">
+            <h2 class="text-3xl font-bold text-center mb-12">How Eventlytix Works</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-6 bg-white rounded-xl shadow-md">
+                    <div class="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="calendar" class="text-primary w-8 h-8"></i>
+                    </div>
+                    <a href="create.html"><h3 class="text-xl font-semibold mb-3">view Events</h3></a>
+                    <p class="text-gray-600">Set up your event in minutes with our simple creation tools.</p>
+                </div>
+                <div class="text-center p-6 bg-white rounded-xl shadow-md">
+                    <div class="bg-secondary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="send" class="text-secondary w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Invite Guests</h3>
+                    <p class="text-gray-600">Share your event via email, social media or direct links.</p>
+                </div>
+                <div class="text-center p-6 bg-white rounded-xl shadow-md">
+                    <div class="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="users" class="text-primary w-8 h-8"></i>
+                    </div>
+                    <a href="rsvp.html?id=1"><h3 class="text-xl font-semibold mb-3">Manage RSVPs</h3></a>
+                    <p class="text-gray-600">Track attendance, send reminders and manage your guest list.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+        // Load featured events
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFeaturedEvents();
+        });
+    </script>
+<script src="https://huggingface.co/deepsite/deepsite-badge.js"></script>
+</body>
+</html>

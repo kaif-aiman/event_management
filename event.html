@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details - Eventlytix</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+<body class="bg-gray-50">
+    <custom-navbar></custom-navbar>
+    
+    <main class="container mx-auto px-4 py-8">
+        <div class="mb-6">
+            <a href="index.html" class="inline-flex items-center text-gray-700 hover:text-primary">
+                <i data-feather="arrow-left" class="w-5 h-5 mr-2"></i>
+                <span>Back to Home</span>
+            </a>
+        </div>
+        <div class="max-w-4xl mx-auto">
+            <!-- Event Header -->
+            <div class="relative rounded-xl overflow-hidden mb-8 h-64 md:h-80">
+                <img src="http://static.photos/event/1200x630/8" alt="Event banner" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6 md:p-8">
+                    <div>
+                        <h1 id="eventTitleDisplay" class="text-2xl md:text-3xl font-bold text-white mb-2">Tech Conference 2023</h1>
+                        <div class="flex items-center space-x-4 text-white">
+                            <div class="flex items-center">
+                                <i data-feather="calendar" class="w-4 h-4 mr-2"></i>
+                                <span id="eventDateDisplay">November 15, 2023</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i data-feather="clock" class="w-4 h-4 mr-2"></i>
+                                <span id="eventTimeDisplay">9:00 AM - 5:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Main Content -->
+                <div class="md:col-span-2">
+                    <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+                        <h2 class="text-xl font-bold mb-4">About This Event</h2>
+                        <p id="eventDescriptionDisplay" class="text-gray-700 mb-4">Join us for the annual Tech Conference featuring industry leaders discussing the latest trends in technology, artificial intelligence, and digital transformation. This year's theme is "The Future of Work in an AI-Driven World".</p>
+                        <p class="text-gray-700">Network with professionals from across the industry, attend hands-on workshops, and gain insights from our keynote speakers. Lunch and refreshments will be provided.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+                        <h2 class="text-xl font-bold mb-4">Location</h2>
+                        <div class="flex items-start">
+                            <i data-feather="map-pin" class="text-primary w-5 h-5 mr-3 mt-1"></i>
+                            <div>
+                                <p class="font-medium mb-1" id="eventLocationTitle">Location</p>
+                                <p class="text-gray-600 mb-4" id="eventLocationDisplay">No location provided</p>
+                                <a id="openMapsBtn" href="#" class="text-primary hover:underline inline-flex items-center">
+                                    <i data-feather="map" class="w-4 h-4 mr-1"></i>
+                                    Open in Maps
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h2 class="text-xl font-bold mb-4">Agenda</h2>
+                        <div id="eventAgendaDisplay" class="space-y-4 text-gray-700">No agenda provided.</div>
+                    </div>
+                </div>
+                
+                <!-- Sidebar -->
+                <div>
+                    <div class="bg-white rounded-xl shadow-md sticky top-6 p-6 mb-6">
+                        <h2 class="text-xl font-bold mb-4">RSVP</h2>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="font-medium">Attendees:</span>
+                                <span id="eventAttendeesDisplay" class="bg-primary/10 text-primary px-2 py-1 rounded-full text-sm">0 going</span>
+                            </div>
+                            <div>
+                                <p id="eventRsvpType" class="text-sm text-gray-600">RSVP: Simple Yes/No</p>
+                            </div>
+                            
+                            <div class="pt-4 space-y-3">
+                                <a href="rsvp.html?id=1" class="block w-full text-center bg-primary text-white px-4 py-3 rounded-lg hover:bg-primary/90 transition rsvp-btn">RSVP Now</a>
+                                <a href="#" class="block text-center text-primary border border-primary px-4 py-3 rounded-lg hover:bg-primary/10 transition">Add to Calendar</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h2 class="text-xl font-bold mb-4">Hosted By</h2>
+                        <div class="flex items-center space-x-4">
+                            <img id="eventHostImage" src="http://static.photos/people/200x200/3" alt="Host" class="w-12 h-12 rounded-full">
+                            <div>
+                                <p class="font-medium" id="eventHostedByName">Organizer</p>
+                                <p class="text-sm text-gray-600" id="eventHostedBySince"></p>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-gray-600" id="eventHostedByDesc">Organizer description</p>
+                        <a href="#" class="inline-block mt-3 text-primary hover:underline">View all events</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+        // If navigated from the Create page (id=new), read the saved event and populate details
+        (function() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('id') === 'new') {
+                    const raw = localStorage.getItem('rsvp_lastEvent');
+                    if (!raw) return;
+                    const ev = JSON.parse(raw);
+                    if (ev.title) document.getElementById('eventTitleDisplay').textContent = ev.title;
+                    if (ev.date) {
+                        // Friendly date
+                        try {
+                            document.getElementById('eventDateDisplay').textContent = new Date(ev.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+                        } catch (e) { document.getElementById('eventDateDisplay').textContent = ev.date; }
+                    }
+                    if (ev.time) document.getElementById('eventTimeDisplay').textContent = ev.time;
+                    if (ev.description) document.getElementById('eventDescriptionDisplay').textContent = ev.description;
+                    if (ev.image) {
+                        const banner = document.querySelector('.relative.rounded-xl img');
+                        if (banner) banner.src = ev.image;
+                    }
+                    if (typeof ev.attendees !== 'undefined' && ev.attendees !== null) {
+                        const att = document.getElementById('eventAttendeesDisplay');
+                        if (att) att.textContent = (Number(ev.attendees) || 0) + ' going';
+                    }
+                    // Populate location, agenda, hosted by and rsvp when provided by the creator
+                    function escapeHtml(str) { return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+                    if (ev.location) {
+                        const titleEl = document.getElementById('eventLocationTitle');
+                        const dispEl = document.getElementById('eventLocationDisplay');
+                        if (titleEl) titleEl.textContent = ev.location.split('\n')[0] || ev.location;
+                        if (dispEl) dispEl.textContent = ev.location;
+                        try { const mapBtn = document.getElementById('openMapsBtn'); if (mapBtn) mapBtn.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ev.location); } catch (e) {}
+                    }
+                    if (ev.agenda) {
+                        const container = document.getElementById('eventAgendaDisplay');
+                        if (container) {
+                            container.innerHTML = ev.agenda.split('\n').map(s => '<p class="text-gray-600 mb-2">'+escapeHtml(s)+'</p>').join('');
+                        }
+                    }
+                    if (ev.hostedBy) {
+                        const hostName = document.getElementById('eventHostedByName');
+                        const hostDesc = document.getElementById('eventHostedByDesc');
+                        if (hostName) hostName.textContent = ev.hostedBy;
+                        if (hostDesc && ev.description) hostDesc.textContent = '';
+                    }
+                    if (ev.rsvpType) {
+                        const rsvpEl = document.getElementById('eventRsvpType');
+                        if (rsvpEl) {
+                            rsvpEl.textContent = 'RSVP: ' + (ev.rsvpType === 'detailed' ? 'Detailed (Plus Ones, Meal Choices, etc.)' : 'Simple Yes/No');
+                        }
+                    }
+                }
+            } catch (e) {
+                console.warn('Could not populate event from localStorage', e);
+            }
+        })();
+    </script>
+</body>
+</html>
